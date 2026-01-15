@@ -1,40 +1,47 @@
 # 我的待办清单 (My Todo List) PWA
 
-这是一个简单的待办清单应用，支持离线使用（PWA）。
+这是一个基于原生 JavaScript 开发的待办清单应用，支持 PWA（渐进式 Web 应用）标准，可以像原生 App 一样安装在手机上，并支持离线使用。
 
-## 🚀 如何发布到网上（让手机随时可用）
+## 📱 主要功能特性 (v0.1)
 
-要让手机随时随地都能访问，你需要将这个项目“部署”到互联网上。推荐使用 **Netlify** 或 **Vercel**，它们都是免费且简单的。
+本应用专注于简洁高效的任务管理，具备以下核心功能：
 
-### 方法一：使用 Netlify Drop (最简单，无需 Git)
+*   ✅ **任务管理**：轻松添加、删除任务，标记任务完成状态。
+*   ✅ **智能排序**：
+    *   新添加的任务自动置顶。
+    *   完成的任务自动沉底。
+    *   取消完成的任务自动回到顶部。
+*   ✅ **数据持久化**：所有数据自动保存到本地 (localStorage)，刷新页面或关闭浏览器后数据不丢失。
+*   ✅ **移动端适配**：
+    *   专为手机屏幕优化的布局。
+    *   输入框和按钮在小屏幕上自动调整尺寸，防止溢出。
+    *   支持 PWA 安装到主屏幕，全屏运行，体验接近原生 App。
+*   ✅ **离线支持**：内置 Service Worker，断网状态下依然可以打开应用查看任务。
 
-1. 打开 [Netlify Drop](https://app.netlify.com/drop)。
-2. 打开你的电脑文件夹：`/Users/chaojunwen/vibe_coding/first_project`。
-3. 将整个 `first_project` 文件夹直接拖拽到 Netlify 的网页上传区域。
-4. 等待几秒钟，它会给你一个网址（例如 `https://modest-wing-xxxx.netlify.app`）。
-5. **在手机上打开这个网址**，即可使用，并且可以安装到主屏幕。
+---
 
-### 方法二：使用 GitHub Pages (推荐，方便更新)
+## 🚀 如何部署 (发布上线)
 
-1. 在 GitHub 上创建一个新仓库。
-2. 将本地代码推送到 GitHub：
-   ```bash
-   git remote add origin <你的GitHub仓库地址>
-   git push -u origin main
-   ```
-3. 在 GitHub 仓库设置中开启 Pages 功能。
+为了让手机随时随地访问，推荐将本项目部署到互联网。
 
-## 📱 功能特性
+### 推荐：使用 GitHub Pages (自动更新)
 
-- ✅ **添加/删除任务**
-- ✅ **标记完成**
-- ✅ **数据自动保存** (localStorage)
-- ✅ **离线使用** (PWA Service Worker)
-- ✅ **安装到手机桌面**
+由于代码托管在 GitHub，这是最方便的方式：
 
-## 📂 文件结构
+1.  进入本项目的 GitHub 仓库页面。
+2.  点击 **Settings** (设置) -> 左侧菜单 **Pages**。
+3.  在 **Build and deployment** 下，Branch 选择 `main`，文件夹选择 `/(root)`，点击 **Save**。
+4.  等待几分钟，即可获得专属访问链接。
 
-- `index.html`: 主页面逻辑
-- `sw.js`: Service Worker (离线缓存)
-- `manifest.json`: App 配置 (图标、名称)
-- `icon.svg`: App 图标
+### 备选：使用 Netlify Drop (无需 Git)
+
+1.  打开 [Netlify Drop](https://app.netlify.com/drop)。
+2.  将项目文件夹直接拖拽到网页上传区域。
+3.  获取生成的访问链接。
+
+## 📂 文件结构说明
+
+*   `index.html`: 包含 HTML 结构、CSS 样式和核心 JavaScript 逻辑。
+*   `sw.js`: Service Worker 脚本，处理离线缓存。
+*   `manifest.json`: Web App 配置文件（定义应用名称、图标、启动方式等）。
+*   `icon.svg`: 应用图标文件。
