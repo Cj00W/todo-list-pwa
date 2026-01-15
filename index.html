@@ -56,6 +56,7 @@
         /* 输入框样式 */
         input[type="text"] {
             flex: 1; /* 占满剩余空间 */
+            min-width: 0; /* 【关键】防止在小屏上撑破布局 */
             padding: 15px 20px; /* 3. 增加高度，更容易点击 */
             border: 2px solid #E0E0E0; /* 边框稍微加粗 */
             border-radius: 50px; /* 2. 大圆角 */
@@ -75,6 +76,7 @@
             color: white;
             border: none;
             padding: 0 25px; /* 3. 增加宽度 */
+            flex-shrink: 0; /* 【关键】防止按钮被挤压 */
             border-radius: 50px; /* 2. 全圆角 */
             font-size: 16px;
             font-weight: 600;
@@ -89,6 +91,24 @@
 
         .btn-add:active {
             transform: translateY(1px);
+        }
+        
+        /* --- 移动端适配 --- */
+        @media (max-width: 480px) {
+            .container {
+                width: 95%; /* 手机上占比更大 */
+                padding: 20px; /* 减小内边距 */
+            }
+            
+            input[type="text"] {
+                padding: 12px 15px; /* 减小输入框内边距 */
+                font-size: 14px;
+            }
+            
+            .btn-add {
+                padding: 0 15px; /* 减小按钮内边距 */
+                font-size: 14px;
+            }
         }
 
         /* --- 任务列表区域 --- */
