@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <!-- 视口设置：确保在手机上显示比例正常 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的待办清单</title>
+    <style>
+        /* --- 基础样式设置 --- */
+        
+        /* 重置浏览器默认边距，让排版更整洁 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* 页面整体背景和字体设置 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #E0F7FA; /* 1. 改为清新的浅蓝绿色背景 */
+            color: #37352F; /* 深灰色文字，比纯黑更柔和 */
+            display: flex;
+            justify-content: center; /* 水平居中 */
+            padding-top: 50px; /* 距离顶部一点距离 */
+            min-height: 100vh;
+        }
+
+        /* --- 主要容器 --- */
+        .container {
+            width: 90%; /* 在手机上占 90% 宽度 */
+            max-width: 500px; /* 在电脑上最大 500px */
+            background-color: #FFFFFF;
+            border-radius: 16px; /* 圆角稍微加大一点 */
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05); /* 阴影更柔和立体 */
+            padding: 30px;
+            height: fit-content;
+        }
+
+        /* --- 标题样式 --- */
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 24px;
+            font-weight: 700;
+            color: #00695C; /* 标题也用深蓝绿色呼应 */
+        }
+
+        /* --- 输入区域 --- */
+        .input-group {
+            display: flex;
+            gap: 10px; /* 输入框和按钮之间的间距 */
+            margin-bottom: 30px;
+        }
+
+        /* 输入框样式 */
+        input[type="text"] {
+            flex: 1; /* 占满剩余空间 */
+            padding: 15px 20px; /* 3. 增加高度，更容易点击 */
+            border: 2px solid #E0E0E0; /* 边框稍微加粗 */
+            border-radius: 50px; /* 2. 大圆角 */
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        input[type="text"]:focus {
+            border-color: #26A69A; /* 1. 聚焦时变成清新的蓝绿色 */
+            box-shadow: 0 0 8px rgba(38, 166, 154, 0.2);
+        }
+
+        /* 添加按钮样式 */
+        .btn-add {
+            background-color: #26A69A; /* 1. 鲜艳的蓝绿色 (Teal) */
+            color: white;
+            border: none;
+            padding: 0 25px; /* 3. 增加宽度 */
+            border-radius: 50px; /* 2. 全圆角 */
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        .btn-add:hover {
+            background-color: #00897B; /* 鼠标悬停变深 */
+            transform: translateY(-1px); /* 微微上浮效果 */
+        }
+
+        .btn-add:active {
+            transform: translateY(1px);
+        }
+
+        /* --- 任务列表区域 --- */
+        .todo-list {
+            list-style: none; /* 去掉列表默认的小圆点 */
+        }
+
+        /* 单个任务项样式 */
+        .todo-item {
+            display: flex;
+            justify-content: space-between; /* 内容靠左，按钮靠右 */
+            align-items: center;
+            padding: 15px 10px; /* 增加一点左右内边距 */
+            border-bottom: 1px solid #E0E0E0; /* 2. 加深分隔线颜色，更清晰 */
+            transition: background-color 0.2s;
+        }
+        
+        .todo-item:hover {
+            background-color: #FAFAFA; /* 鼠标悬停时微微变灰 */
+            border-radius: 8px;
+        }
+
+        /* 最后一个任务项去掉底部分割线 */
+        .todo-item:last-child {
+            border-bottom: none;
+        }
+
+        .task-text {
+            font-size: 16px;
+            flex: 1; /* 文字占据主要空间 */
+            margin-right: 10px;
+            color: #455A64; /* 文字颜色稍微带点冷色调 */
+        }
+
+        /* 按钮组容器 */
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        /* 通用小按钮样式 */
+        .btn-sm {
+            padding: 8px 16px; /* 3. 增加按钮高度和点击区域 */
+            border-radius: 20px; /* 2. 小按钮也改成圆角 */
+            font-size: 13px;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-sm:hover {
+            opacity: 0.9;
+            transform: scale(1.05);
+        }
+
+        /* 完成按钮 - 浅蓝绿色系 */
+        .btn-complete {
+            background-color: #E0F2F1;
+            color: #00897B;
+        }
+
+        /* 任务完成后的样式 - 用于 JavaScript 切换 */
+        .todo-item.completed .task-text {
+            text-decoration: line-through; /* 添加删除线 */
+            color: #9E9E9E; /* 文字变灰 */
+        }
+
+        .todo-item.completed .btn-complete {
+            background-color: #EEEEEE; /* 按钮背景变灰 */
+            color: #757575; /* 按钮文字变灰 */
+        }
+
+        /* 删除按钮 - 浅红色系 */
+        .btn-delete {
+            background-color: #FFEBEE;
+            color: #E57373;
+        }
+
+        /* --- 清空已完成按钮 --- */
+        .btn-clear {
+            display: none; /* 默认隐藏 */
+            margin-top: 20px;
+            width: 100%;
+            padding: 10px;
+            background: none;
+            border: 1px dashed #BDBDBD;
+            color: #757575;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .btn-clear:hover {
+            border-color: #EF5350;
+            color: #EF5350;
+            background-color: #FFEBEE;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- 这是一个主要的容器，包裹所有内容 -->
+    <div class="container">
+        
+        <!-- 1. 页面标题 -->
+        <h1>我的待办清单</h1>
+
+        <!-- 2. 输入区域 -->
+        <div class="input-group">
+            <input type="text" id="todo-input" placeholder="准备做点什么？">
+            <button id="add-btn" class="btn-add">添加</button>
+        </div>
+
+        <!-- 3. 任务列表区域 -->
+        <ul id="todo-list" class="todo-list">
+            <!-- 任务列表将通过 JavaScript 动态生成 -->
+        </ul>
+
+        <!-- 4. 清空已完成按钮 (默认隐藏) -->
+        <button id="clear-btn" class="btn-clear">清空已完成任务</button>
+
+    </div>
+
+    <!-- JavaScript 代码写在这里 -->
+    <script>
+        // 1. 获取页面上的元素
+        // 获取输入框
+        const todoInput = document.getElementById('todo-input');
+        // 获取"添加"按钮
+        const addBtn = document.getElementById('add-btn');
+        // 获取任务列表容器
+        const todoList = document.getElementById('todo-list');
+        // 获取"清空已完成"按钮
+        const clearBtn = document.getElementById('clear-btn');
+
+        // --- 数据持久化功能 ---
+
+        // 保存数据到 localStorage
+        function saveData() {
+            const tasks = [];
+            // 获取所有任务项
+            const todoItems = document.querySelectorAll('.todo-item');
+            
+            todoItems.forEach(item => {
+                tasks.push({
+                    text: item.querySelector('.task-text').innerText,
+                    completed: item.classList.contains('completed')
+                });
+            });
+
+            // 将数组转换为 JSON 字符串并保存，使用 "todoList" 作为 key
+            localStorage.setItem('todoList', JSON.stringify(tasks));
+        }
+
+        // 从 localStorage 读取数据
+        function loadData() {
+            const savedData = localStorage.getItem('todoList');
+            if (savedData) {
+                const tasks = JSON.parse(savedData);
+                // 遍历保存的任务并重建列表
+                tasks.forEach(task => {
+                    const newLi = createTaskElement(task.text, task.completed);
+                    todoList.appendChild(newLi); // 读取时按顺序追加
+                });
+                updateClearButton();
+            }
+        }
+
+        // 辅助函数：创建任务元素（不添加到 DOM，只返回元素）
+        function createTaskElement(text, isCompleted) {
+            // 创建一个新的列表项 (li)
+            const newLi = document.createElement('li');
+            newLi.className = 'todo-item'; // 添加样式类名
+            
+            // 如果是已完成状态，添加 completed 类
+            if (isCompleted) {
+                newLi.classList.add('completed');
+            }
+
+            // 设置新任务的 HTML 内容
+            newLi.innerHTML = `
+                <span class="task-text">${text}</span>
+                <div class="action-buttons">
+                    <button class="btn-sm btn-complete">${isCompleted ? '取消' : '完成'}</button>
+                    <button class="btn-sm btn-delete">删除</button>
+                </div>
+            `;
+            
+            return newLi;
+        }
+
+        // 2. 定义添加任务的函数
+        function addTask() {
+            // 获取用户输入的内容，并去掉首尾空格
+            const taskText = todoInput.value.trim();
+
+            // 如果输入内容为空，则不进行任何操作
+            if (taskText === "") {
+                alert("请输入任务内容！"); // 提示用户
+                return;
+            }
+
+            // 创建元素 (默认为未完成)
+            const newLi = createTaskElement(taskText, false);
+
+            // 【改进2】将新任务添加到列表的最上面
+            todoList.prepend(newLi);
+
+            // 清空输入框，方便下次输入
+            todoInput.value = "";
+            
+            // 更新"清空"按钮的显示状态
+            updateClearButton();
+            
+            // 保存数据
+            saveData();
+        }
+
+        // 3. 给"添加"按钮绑定点击事件
+        addBtn.addEventListener('click', addTask);
+
+        // 4. (可选) 支持按"回车键"添加任务
+        todoInput.addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                addTask();
+            }
+        });
+
+        // 5. 实现"删除任务"和"标记完成"功能（使用事件委托）
+        todoList.addEventListener('click', function(event) {
+            const target = event.target;
+            const taskItem = target.closest('.todo-item');
+
+            if (!taskItem) return;
+            
+            // --- 删除功能 ---
+            if (target.classList.contains('btn-delete')) {
+                taskItem.remove(); 
+                updateClearButton(); 
+                saveData(); // 保存更改
+            }
+
+            // --- 标记完成功能 ---
+            if (target.classList.contains('btn-complete')) {
+                taskItem.classList.toggle('completed');
+
+                // 切换按钮文字并移动位置
+                if (taskItem.classList.contains('completed')) {
+                    target.textContent = "取消"; 
+                    todoList.appendChild(taskItem); // 移到底部
+                } else {
+                    target.textContent = "完成"; 
+                    todoList.prepend(taskItem); // 移到顶部
+                }
+                
+                updateClearButton();
+                saveData(); // 保存更改
+            }
+        });
+        
+        // 6. 实现"清空已完成"功能
+        clearBtn.addEventListener('click', function() {
+            const completedTasks = document.querySelectorAll('.todo-item.completed');
+            
+            completedTasks.forEach(function(task) {
+                task.remove();
+            });
+            
+            updateClearButton();
+            saveData(); // 保存更改
+        });
+        
+        // 7. 辅助函数：更新"清空已完成"按钮的显示/隐藏
+        function updateClearButton() {
+            const hasCompletedTasks = document.querySelector('.todo-item.completed');
+            
+            if (hasCompletedTasks) {
+                clearBtn.style.display = 'block'; 
+            } else {
+                clearBtn.style.display = 'none'; 
+            }
+        }
+
+        // --- 页面加载时读取数据 ---
+        loadData();
+
+        // --- 注册 Service Worker (PWA) ---
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(reg => console.log('Service Worker 注册成功:', reg))
+                    .catch(err => console.log('Service Worker 注册失败:', err));
+            });
+        }
+
+    </script>
+</body>
+</html>

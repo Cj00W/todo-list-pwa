@@ -1,0 +1,16 @@
+{
+  "name": "我的待办清单",
+  "short_name": "待办清单",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#E0F7FA",
+  "theme_color": "#26A69A",
+  "version": "0.1",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml"
+    }
+  ]
+}
